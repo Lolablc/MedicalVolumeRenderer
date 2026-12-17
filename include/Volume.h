@@ -23,6 +23,8 @@ public :
     int getDepth();
 
     void createSphere(int centerX, int centerY, int centerZ, int radius);
+    
+    bool exportSlicePNG(const char* filename, int z);
 };
 
 #endif
