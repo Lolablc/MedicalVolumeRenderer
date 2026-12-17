@@ -8,12 +8,13 @@ int main()
     
 
     Volume volume(128, 128, 128); 
-    //cree un cube de taille 128^3 rempli de 256 (blanc)
+    //cree un element de type Volume de taille 128^3 "vide" les voxels n'ont pas de valeur
+    //represente le contenant "quadrillé" dans lequel peuvent etre mises les formes
 
     volume.createNestedCubes(80, 30);
-    //modifie le cube cree pour avoir deux cube centres 
+    //modifie la surface pour rendre le vide blanc et deux cube centres, 
     //de taille 30^3 imbrique dans un plus grand de taille 80^3
-    //c'est le produit qui nous interesse on se retrouve avec un vecteur de unsigned int exploitable representant le cube
+    //c'est le produit qui nous interesse on se retrouve avec un vecteur de unsigned int exploitable representant l'image 3D
     
 
     volume.exportSlicePNG("nested_cubes.png", 64);
