@@ -1,2 +1,2 @@
-# MedicalVolumeProject
+# MedicalVolumeRenderer
 (later)
