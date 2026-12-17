@@ -21,6 +21,8 @@ public :
     int getWidth();
     int getHeight();
     int getDepth();
+
+    void createSphere(int centerX, int centerY, int centerZ, int radius);
 };
 
 #endif
