@@ -38,3 +38,26 @@ int Volume::getDepth()
     return depth;
 }
 
+void Volume::createSphere(int centerX, int centerY, int centerZ, int radius)
+{
+    for (int z = 0; z < depth; z++)
+    {
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                int dx = x - centerX;
+                int dy = y - centerY;
+                int dz = z - centerZ;
+
+                int distance = dx * dx + dy * dy + dz * dz;
+
+                if (distance <= radius * radius)
+                {
+                    setVoxel(x, y, z, 1);
+                }
+            }
+        }
+    }
+}
+
