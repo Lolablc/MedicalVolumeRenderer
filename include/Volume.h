@@ -17,6 +17,7 @@ public :
 
     unsigned char getVoxel(int x, int y, int z);
     void setVoxel(int x, int y, int z, unsigned char value);
+    //attribue au voxel situe en x,y,z le valeur value
 
     int getWidth();
     int getHeight();
