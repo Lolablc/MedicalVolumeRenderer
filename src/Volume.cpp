@@ -63,6 +63,38 @@ void Volume::createSphere(int centerX, int centerY, int centerZ, int radius)
     }
 }
 
+
+void Volume::createNestedCubes(int outerSize, int innerSize)
+{
+    int outerStart = (width - outerSize) / 2;
+    int innerStart = (width - innerSize) / 2;
+
+    for (int z = 0; z < depth; z++)
+    {
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                // Cube exterieur
+                if (x >= outerStart && x < outerStart + outerSize &&
+                    y >= outerStart && y < outerStart + outerSize &&
+                    z >= outerStart && z < outerStart + outerSize)
+                {
+                    setVoxel(x, y, z, 200);
+                }
+
+                // Cube interieur
+                if (x >= innerStart && x < innerStart + innerSize &&
+                    y >= innerStart && y < innerStart + innerSize &&
+                    z >= innerStart && z < innerStart + innerSize)
+                {
+                    setVoxel(x, y, z, 80);
+                }
+            }
+        }
+    }
+}
+
 bool Volume::exportSlicePNG(const char* filename, int z)
 {
     if (z < 0 || z >= depth)
