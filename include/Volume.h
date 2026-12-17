@@ -24,7 +24,7 @@ public :
 
     void createSphere(int centerX, int centerY, int centerZ, int radius);
 
-    void createNestedCubes();
+    void createNestedCubes(int outerSize, int innerSize);
     
     bool exportSlicePNG(const char* filename, int z);
 };
