@@ -1,5 +1,7 @@
 #include "Volume.h"
 
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+#include "stb_image_write.h"
 Volume::Volume(int w, int h, int d)
 {
     width = w;
@@ -59,5 +61,44 @@ void Volume::createSphere(int centerX, int centerY, int centerZ, int radius)
             }
         }
     }
+}
+
+bool Volume::exportSlicePNG(const char* filename, int z)
+{
+    if (z < 0 || z >= depth)
+    {
+        return false;
+    }
+
+    std::vector<unsigned char> image(width * height, 0);
+
+    for (int y = 0; y < height; y++)
+    {
+        for (int x = 0; x < width; x++)
+        {
+            if (getVoxel(x, y, z) == 1)
+            {
+                image[x + y * width] = 255;
+            }
+        }
+    }
+
+    int result = stbi_write_png(
+        filename,
+        width,
+        height,
+        1,
+        image.data(),
+        width
+    );
+    /*
+        - le nom du fichier ;
+        - la largeur et la hauteur ;
+        - 1 car on utilise une image en niveaux de gris ;
+        - les données des pixels ;
+        - la taille d'une ligne en octets.
+    */
+
+    return result != 0;
 }
 
