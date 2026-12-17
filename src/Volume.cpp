@@ -108,8 +108,8 @@ bool Volume::exportSlicePNG(const char* filename, int z)
     {
         for (int x = 0; x < width; x++)
         {
-            unsigned char n = getVoxel(x, y, z) 
-            if (n <255 )
+            unsigned char n = getVoxel(x, y, z);
+            if (n < 255 )
             {
                 image[x + y * width] = n;
             }
