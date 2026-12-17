@@ -7,18 +7,15 @@ int main()
 {
     Volume volume(128, 128, 128);
 
-    volume.setVoxel(64, 64, 64, 1);
+    volume.createSphere(64, 64, 64, 30);
 
-    cout << "Dimensions du volume : "
-         << volume.getWidth() << " x "
-         << volume.getHeight() << " x "
-         << volume.getDepth() << endl;
+    cout << "Sphere creee !" << endl;
 
     cout << "Voxel central : "
          << (int)volume.getVoxel(64, 64, 64) << endl;
 
-    cout << "Voxel voisin : "
-         << (int)volume.getVoxel(64, 64, 65) << endl;
+    cout << "Voxel exterieur : "
+         << (int)volume.getVoxel(10, 10, 10) << endl;
 
     return 0;
 }
