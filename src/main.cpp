@@ -13,6 +13,8 @@ int main()
     volume.createNestedCubes(80, 30);
     //modifie le cube cree pour avoir deux cube centres 
     //de taille 30^3 imbrique dans un plus grand de taille 80^3
+    //c'est le produit qui nous interesse on se retrouve avec un vecteur de unsigned int exploitable representant le cube
+    
 
     volume.exportSlicePNG("nested_cubes.png", 64);
     //genere un image en niveau de gris de la coupe vertical a la profondeur 64
