@@ -8,7 +8,7 @@ Volume::Volume(int w, int h, int d)
     height = h;
     depth = d;
 
-    voxels.resize(width * height * depth, 0);
+    voxels.resize(width * height * depth, 255);
 }
 
 unsigned char Volume::getVoxel(int x, int y, int z)
@@ -56,7 +56,7 @@ void Volume::createSphere(int centerX, int centerY, int centerZ, int radius)
 
                 if (distance <= radius * radius)
                 {
-                    setVoxel(x, y, z, 1);
+                    setVoxel(x, y, z, 0);
                 }
             }
         }
@@ -102,15 +102,16 @@ bool Volume::exportSlicePNG(const char* filename, int z)
         return false;
     }
 
-    std::vector<unsigned char> image(width * height, 0);
+    std::vector<unsigned char> image(width * height, 255);
 
     for (int y = 0; y < height; y++)
     {
         for (int x = 0; x < width; x++)
         {
-            if (getVoxel(x, y, z) == 1)
+            unsigned char n = getVoxel(x, y, z) 
+            if (n <255 )
             {
-                image[x + y * width] = 255;
+                image[x + y * width] = n;
             }
         }
     }
