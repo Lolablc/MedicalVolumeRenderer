@@ -1,1 +1,27 @@
+#ifndef VOLUME_H
+#define VOLUME_H
+
+#include <vector>
+
+class Volume
+{
+private :
+    int width;
+    int height;
+    int depth;
+
+    std::vector<unsigned char> voxels;
+
+public :
+    Volume(int w, int h, int d);
+
+    unsigned char getVoxel(int x, int y, int z);
+    void setVoxel(int x, int y, int z, unsigned char value);
+
+    int getWidth();
+    int getHeight();
+    int getDepth();
+};
+
+#endif
 
